@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react"
-import { Button } from "./components/ui/button"
+// import Chatbot from "./components/chat/Chatbot"
+import ReviewList from "./components/reviews/ReviewList"
 
 
 function App() {
-  const [message, setMessage] = useState("")
-
-  useEffect(() => {
-    fetch("/api/hello")
-      .then(res => res.json())
-      .then(data => setMessage(data.message))
-  }, [])
+  
   return (
-    <div>
-      <h1 className="text-4xl p-5 font-bold">{message}</h1>
-      <Button variant={"outline"}>Click me</Button>
+    <div className="h-screen w-full p-8">
+      {/* <Chatbot /> */}
+      <ReviewList productId={2} />
     </div>
     )
 }
